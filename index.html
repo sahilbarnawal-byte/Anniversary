@@ -44,7 +44,7 @@
     <h1>Two Years<br><em>of Us</em></h1>
     <div class="subtitle">Sahil &amp; Anku · 13 December 2026</div>
     <p>Two years of choosing each other, collecting tiny moments, laughing at our own jokes, fighting, irritating and finding home in one another. This little corner belongs to us. I absolutely enjoyed 2 years with you.</p>
-    <a class="btn" href="#letter" style="display:inline-block;text-decoration:none">Open your surprise <span>♡</span></a>
+    <a class="btn" id="startSurpriseBtn" href="#letter" style="display:inline-block;text-decoration:none">Open your surprise <span>♡</span></a>
     <div class="countwrap">
       <div class="countlabel" id="countLabel">Counting down to our day</div>
       <div class="count" id="count"></div>
@@ -168,7 +168,7 @@
   <span>Two years down. A lifetime to go. ♥</span>
 </footer>
 <div class="toast" id="toast"></div>
-<audio id="audio" loop></audio>
+<audio id="audio" src="song.mp3.mp3" preload="auto" loop></audio>
 <script>
 const target=new Date('2026-12-13T00:00:00');
 function tick(){let now=new Date(),diff=target-now;const c=document.getElementById('count'),label=document.getElementById('countLabel');if(diff<=0){label.textContent='Our anniversary is here — happy 2nd anniversary!';diff=Math.abs(diff);let d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;c.innerHTML=`<div class="unit"><strong>${d}</strong><span>Days since</span></div><div class="unit"><strong>${h}</strong><span>Hours</span></div><div class="unit"><strong>${m}</strong><span>Minutes</span></div><div class="unit"><strong>${s}</strong><span>Seconds</span></div>`}else{let d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;c.innerHTML=`<div class="unit"><strong>${d}</strong><span>Days</span></div><div class="unit"><strong>${h}</strong><span>Hours</span></div><div class="unit"><strong>${m}</strong><span>Minutes</span></div><div class="unit"><strong>${s}</strong><span>Seconds</span></div>`}}tick();setInterval(tick,1000);
@@ -196,7 +196,21 @@ function renderQ(){let q=questions[qi];document.getElementById('qprogress').text
 renderQ();document.getElementById('nextQ').addEventListener('click',()=>{if(selected<0)return;score++;if(qi<questions.length-1){qi++;renderQ()}else{document.getElementById('quizbox').innerHTML=`<div class="quizresult">The best answer was never one of the options…<br><span style="font-size:17px">It’s always making more memories together. ♥</span><p style="font:14px 'DM Sans';color:var(--muted)">You answered ${score} little questions. Now ask each other why you picked your answers!</p><button class="btn" onclick="location.reload()">Play again</button></div>`}});
 function reveal(){document.getElementById('giftmessage').classList.add('show');document.getElementById('openGift').textContent='A promise, just for you ♥';document.getElementById('giftbox').style.transform='scale(.92)';toast('Surprise unlocked! ♥')}
 document.getElementById('openGift').addEventListener('click',reveal);document.getElementById('giftbox').addEventListener('click',reveal);document.getElementById('giftbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
-document.getElementById('musicBtn').addEventListener('click',()=>{let input=document.createElement('input');input.type='file';input.accept='audio/*';input.onchange=()=>{let f=input.files[0];if(!f)return;let a=document.getElementById('audio');a.src=URL.createObjectURL(f);a.play().then(()=>{document.getElementById('musicBtn').textContent='♫ Music playing'}).catch(()=>toast('Tap the music button again to play your song.'))};input.click()});
+const musicBtn=document.getElementById('musicBtn'),audio=document.getElementById('audio'),startSurpriseBtn=document.getElementById('startSurpriseBtn');
+function startSong(){
+  if(audio.paused){
+    audio.play().then(()=>{musicBtn.textContent='♫ Music playing';toast('Our song is playing ♥')}).catch(()=>{});
+  }
+}
+startSurpriseBtn.addEventListener('click',startSong);
+musicBtn.addEventListener('click',()=>{
+  if(audio.paused){
+    audio.play().then(()=>{musicBtn.textContent='♫ Music playing';toast('Our song is playing ♥')}).catch(()=>toast('Tap again to play music'));
+  }else{
+    audio.pause();
+    musicBtn.textContent='♫ Play a song';
+  }
+});
 </script>
 </body>
 </html>
